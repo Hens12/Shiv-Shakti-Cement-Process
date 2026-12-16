@@ -1,0 +1,171 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model AdminUser {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  name        String
+  slug        String    @unique
+  description String?
+  image       String?
+  active      Boolean   @default(true)
+  sortOrder   Int       @default(0)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Product {
+  id          String         @id @default(cuid())
+  categoryId  String
+  category    Category       @relation(fields: [categoryId], references: [id])
+  code        String         @unique
+  name        String
+  slug        String         @unique
+  description String?
+  featured    Boolean        @default(false)
+  active      Boolean        @default(true)
+  showPrice   Boolean        @default(false)
+  price       Float?
+  images      ProductImage[]
+  models      ProductModel[]
+  designs     Design[]
+  dimensions  ProductDimension[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
+
+model ProductImage {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  alt       String?
+  isPrimary Boolean  @default(false)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model ProductModel {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  name      String
+  url       String
+  active    Boolean  @default(true)
+  scale     Float    @default(1.0)
+  rotationX Float    @default(0.0)
+  rotationY Float    @default(0.0)
+  rotationZ Float    @default(0.0)
+  positionX Float    @default(0.0)
+  positionY Float    @default(0.0)
+  positionZ Float    @default(0.0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Design {
+  id        String   @id @default(cuid())
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id], onDelete: Cascade)
+  category  String   @default("panel")
+  code      String   @unique
+  name      String
+  image     String?
+  modelUrl  String?
+  width     Float?
+  height    Float?
+  thickness Float?
+  active    Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ProductDimension {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  label     String
+  value     String
+  unit      String  @default("ft")
+  sortOrder Int     @default(0)
+}
+
+model CompoundWallSettings {
+  id              String   @id @default(cuid())
+  panelWidth      Float    @default(5.0)
+  panelHeight     Float    @default(1.0)
+  panelThickness  Float    @default(0.15)
+  postWidth       Float    @default(0.5)
+  postDepth       Float    @default(0.5)
+  postSlotWidth   Float    @default(0.18)
+  postSlotDepth   Float    @default(0.1)
+  topDesignHeight Float    @default(1.0)
+  topDesignThick  Float    @default(0.15)
+  capWidth        Float    @default(0.6)
+  capHeight       Float    @default(0.3)
+  capDepth        Float    @default(0.6)
+  updatedAt       DateTime @updatedAt
+}
+
+model Configuration {
+  id            String    @id @default(cuid())
+  configId      String    @unique
+  category      String
+  data          String
+  enquiries     Enquiry[]
+  createdAt     DateTime  @default(now())
+}
+
+model Enquiry {
+  id              String         @id @default(cuid())
+  enquiryId       String         @unique
+  name            String
+  phone           String
+  email           String?
+  location        String?
+  notes           String?
+  productInfo     String?
+  configurationId String?
+  configuration   Configuration? @relation(fields: [configurationId], references: [id])
+  status          String         @default("NEW")
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}
+
+model ContactSetting {
+  id             String   @id @default(cuid())
+  managerName    String   @default("[ENTER MANAGER NAME]")
+  managerPhone   String   @default("[ENTER PHONE]")
+  ownerName      String   @default("[ENTER OWNER NAME]")
+  ownerPhone     String   @default("[ENTER PHONE]")
+  email          String   @default("[ENTER EMAIL]")
+  whatsapp       String   @default("[ENTER WHATSAPP NUMBER]")
+  factoryAddress String   @default("[ENTER FACTORY ADDRESS]")
+  mapLatitude    Float    @default(23.0225)
+  mapLongitude   Float    @default(72.5714)
+  updatedAt      DateTime @updatedAt
+}
+
+model SiteSetting {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       String
+  updatedAt   DateTime @updatedAt
+}
