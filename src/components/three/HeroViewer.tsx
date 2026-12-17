@@ -1,9 +1,10 @@
 'use client'
 
-import { Suspense, useRef } from 'react'
+import { Suspense, useRef, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { OrbitControls, ContactShadows } from '@react-three/drei'
 import { WallPost, WallPanel, TopPanel, PostCap, GroundPlane } from './WallParts'
+import CompoundWallLoader from '@/components/ui/CompoundWallLoader'
 import * as THREE from 'three'
 
 // A small showcase wall rotating slowly — matches real CW construction with zero gaps
@@ -95,14 +96,29 @@ function ShowcaseWall() {
 }
 
 export default function HeroViewer() {
+  const [ready, setReady] = useState(false)
+
   return (
-    <div className="w-full h-full">
+    <div className="relative w-full h-full">
+      <div
+        className={`absolute inset-0 z-10 transition-opacity duration-500 ${
+          ready ? 'opacity-0 pointer-events-none' : 'opacity-100'
+        }`}
+      >
+        <CompoundWallLoader
+          title="Loading 3D Compound Wall..."
+          subtitle="Preparing interactive precast preview"
+        />
+      </div>
       <Canvas
         shadows
         dpr={[1, 2]}
         camera={{ position: [17, 6.5, 17], fov: 40 }}
         gl={{ antialias: true, alpha: true }}
         style={{ background: 'transparent' }}
+        onCreated={() => {
+          setTimeout(() => setReady(true), 450)
+        }}
       >
         <hemisphereLight args={['#f8fafc', '#9a948c', 0.6]} />
         <ambientLight intensity={0.3} />

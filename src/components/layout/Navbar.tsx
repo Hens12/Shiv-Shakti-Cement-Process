@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { usePathname } from 'next/navigation'
 import { Menu, X, MessageCircle } from 'lucide-react'
 import { CONTACT_INFO } from '@/lib/data/contact'
 import { generateWhatsAppUrl } from '@/lib/whatsapp'
@@ -18,10 +19,17 @@ const navLinks = [
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const pathname = usePathname()
+
   const whatsappUrl = generateWhatsAppUrl(
     CONTACT_INFO.mainContact.whatsapp,
     'Hello Shiv Shakti Precast, I would like to enquire about your precast concrete products.'
   )
+
+  const isActive = (href: string) => {
+    if (href === '/') return pathname === '/'
+    return pathname === href || pathname.startsWith(href + '/')
+  }
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-concrete-200">
@@ -48,19 +56,26 @@ export default function Navbar() {
 
           {/* Desktop nav */}
           <div className="hidden lg:flex items-center gap-1">
-            {navLinks.map(link => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors
-                  ${link.href === '/designer/compound-wall'
-                    ? 'text-accent-blue hover:bg-accent-blue/10'
-                    : 'text-concrete-700 hover:text-charcoal hover:bg-concrete-100'
+            {navLinks.map(link => {
+              const active = isActive(link.href)
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative px-3.5 py-2 text-sm rounded-lg transition-all ${
+                    active
+                      ? 'bg-accent-blue/10 text-accent-blue font-semibold'
+                      : 'text-concrete-600 font-medium hover:text-charcoal hover:bg-concrete-100'
                   }`}
-              >
-                {link.label}
-              </Link>
-            ))}
+                >
+                  {link.label}
+                  {active && (
+                    <span className="absolute bottom-0.5 left-3 right-3 h-0.5 bg-accent-blue rounded-full" />
+                  )}
+                </Link>
+              )
+            })}
           </div>
 
           {/* Right CTAs */}
@@ -97,16 +112,24 @@ export default function Navbar() {
       {mobileOpen && (
         <div className="lg:hidden border-t border-concrete-200 bg-white animate-fade-in">
           <div className="px-4 py-4 space-y-1">
-            {navLinks.map(link => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="block px-4 py-3 text-base font-medium text-concrete-700 hover:text-charcoal hover:bg-concrete-50 rounded-lg transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map(link => {
+              const active = isActive(link.href)
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`block px-4 py-3 text-base rounded-lg transition-colors ${
+                    active
+                      ? 'bg-accent-blue/10 text-accent-blue font-semibold border-l-4 border-accent-blue'
+                      : 'font-medium text-concrete-700 hover:text-charcoal hover:bg-concrete-50'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              )
+            })}
             <div className="pt-2 flex flex-col gap-2">
               <a
                 href={whatsappUrl}

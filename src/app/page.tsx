@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
+import CompoundWallLoader from '@/components/ui/CompoundWallLoader'
 import { categories } from '@/lib/data/products'
 import { CONTACT_INFO } from '@/lib/data/contact'
 import { generateWhatsAppUrl } from '@/lib/whatsapp'
@@ -13,9 +14,10 @@ import { ArrowRight, Box, Ruler, Phone, MessageCircle } from 'lucide-react'
 const HeroViewer = dynamic(() => import('@/components/three/HeroViewer'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-full bg-concrete-100 animate-pulse flex items-center justify-center">
-      <span className="text-sm text-concrete-400">Loading 3D Preview...</span>
-    </div>
+    <CompoundWallLoader
+      title="Loading 3D Compound Wall..."
+      subtitle="Preparing interactive preview"
+    />
   ),
 })
 

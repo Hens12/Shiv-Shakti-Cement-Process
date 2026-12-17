@@ -5,6 +5,7 @@ import { Canvas, useThree } from '@react-three/fiber'
 import { OrbitControls, ContactShadows } from '@react-three/drei'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 import CompoundWallScene from './CompoundWallScene'
+import CompoundWallLoader from '@/components/ui/CompoundWallLoader'
 import { useConfiguratorStore } from '@/lib/configuration/store'
 
 type CameraPreset = 'perspective' | 'front' | 'side' | 'top' | 'full'
@@ -79,6 +80,7 @@ interface ConfiguratorViewerProps {
 
 export default function ConfiguratorViewer({ className = '' }: ConfiguratorViewerProps) {
   const controlsRef = useRef<OrbitControlsImpl | null>(null)
+  const [sceneReady, setSceneReady] = useState(false)
   const [presetRequest, setPresetRequest] = useState<{ preset: CameraPreset; seq: number }>({
     preset: 'perspective',
     seq: 0,
@@ -137,6 +139,18 @@ export default function ConfiguratorViewer({ className = '' }: ConfiguratorViewe
         </button>
       </div>
 
+      {/* Compound Wall Loading Screen overlay while WebGL scene initializes */}
+      <div
+        className={`absolute inset-0 z-20 transition-opacity duration-500 ${
+          sceneReady ? 'opacity-0 pointer-events-none' : 'opacity-100'
+        }`}
+      >
+        <CompoundWallLoader
+          title="Preparing 3D Compound Wall..."
+          subtitle="Rendering posts, panels & architectural textures"
+        />
+      </div>
+
       <Canvas
         shadows
         dpr={[1, 2]}
@@ -152,6 +166,7 @@ export default function ConfiguratorViewer({ className = '' }: ConfiguratorViewe
         onCreated={({ gl }) => {
           gl.toneMapping = 4 // ACESFilmicToneMapping
           gl.toneMappingExposure = 1.08
+          setTimeout(() => setSceneReady(true), 450)
         }}
       >
         <color attach="background" args={[architectMode ? '#e5e7eb' : '#ece9e4']} />

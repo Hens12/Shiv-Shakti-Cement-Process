@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic'
 import Navbar from '@/components/layout/Navbar'
 import ConfigControls from '@/components/configurator/ConfigControls'
 import ConfigSummary from '@/components/configurator/ConfigSummary'
+import CompoundWallLoader from '@/components/ui/CompoundWallLoader'
 import { useConfiguratorStore, PANEL_DESIGNS } from '@/lib/configuration/store'
 import { CONTACT_INFO } from '@/lib/data/contact'
 import { generateWhatsAppUrl } from '@/lib/whatsapp'
@@ -15,11 +16,11 @@ const ConfiguratorViewer = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="w-full h-full bg-concrete-100 animate-pulse flex items-center justify-center rounded-xl">
-        <div className="text-center">
-          <div className="w-10 h-10 border-2 border-accent-blue border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-          <span className="text-sm text-concrete-400">Preparing 3D Model...</span>
-        </div>
+      <div className="w-full h-full rounded-xl overflow-hidden">
+        <CompoundWallLoader
+          title="Preparing 3D Compound Wall..."
+          subtitle="Initializing 3D wall configurator"
+        />
       </div>
     ),
   }
