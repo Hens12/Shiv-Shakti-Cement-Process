@@ -26,7 +26,7 @@ export default function CompoundWallLoader({
           alt="Shiv Shakti Precast"
           width={36}
           height={36}
-          className="w-9 h-9 object-contain"
+          className="w-9 h-9 object-contain rounded-full"
         />
         <div className="text-left">
           <div className="text-sm font-bold tracking-tight text-charcoal">Shiv Shakti Precast</div>

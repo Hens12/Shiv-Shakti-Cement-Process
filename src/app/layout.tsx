@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     title: "Shiv Shakti Precast | Precast Concrete Solutions Built for Strength & Style",
     description: "Design your compound wall in 3D. Premium precast concrete products manufactured for durability and style.",
     type: "website",
+    images: ["/images/logo.png"],
   },
 };
 

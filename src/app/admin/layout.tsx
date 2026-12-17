@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import {
   LayoutDashboard, Package, MessageSquare,
@@ -21,9 +22,18 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     <div className="min-h-screen bg-concrete-50 flex">
       {/* Sidebar */}
       <aside className="hidden lg:flex flex-col w-64 bg-charcoal text-white shrink-0">
-        <div className="px-6 py-5 border-b border-white/10">
-          <h1 className="text-lg font-bold">Shiv Shakti</h1>
-          <p className="text-xs text-concrete-500">Admin Panel</p>
+        <div className="px-6 py-5 border-b border-white/10 flex items-center gap-3">
+          <Image
+            src="/images/logo.png"
+            alt="Shiv Shakti Precast"
+            width={36}
+            height={36}
+            className="w-9 h-9 object-contain rounded-full"
+          />
+          <div>
+            <h1 className="text-lg font-bold leading-tight">Shiv Shakti</h1>
+            <p className="text-xs text-concrete-500">Admin Panel</p>
+          </div>
         </div>
 
         <nav className="flex-1 py-4 px-3 space-y-1">
@@ -58,7 +68,16 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <div className="flex-1 flex flex-col">
         {/* Top bar */}
         <header className="h-14 bg-white border-b border-concrete-200 flex items-center px-6">
-          <h2 className="text-sm font-semibold text-charcoal lg:hidden">Admin Panel</h2>
+          <div className="flex items-center gap-2.5 lg:hidden">
+            <Image
+              src="/images/logo.png"
+              alt="Shiv Shakti Precast"
+              width={28}
+              height={28}
+              className="w-7 h-7 object-contain rounded-full"
+            />
+            <h2 className="text-sm font-semibold text-charcoal">Admin Panel</h2>
+          </div>
           <div className="ml-auto flex items-center gap-4">
             <span className="text-xs text-concrete-500">Admin</span>
           </div>

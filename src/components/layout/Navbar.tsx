@@ -42,7 +42,7 @@ export default function Navbar() {
               alt="Shiv Shakti Precast"
               width={44}
               height={44}
-              className="w-10 h-10 lg:w-11 lg:h-11 object-contain"
+              className="w-10 h-10 lg:w-11 lg:h-11 object-contain rounded-full"
             />
             <div className="hidden sm:block">
               <span className="text-lg font-bold text-charcoal tracking-tight">

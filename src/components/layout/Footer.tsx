@@ -22,7 +22,7 @@ export default function Footer() {
                 alt="Shiv Shakti Precast"
                 width={40}
                 height={40}
-                className="w-10 h-10 object-contain brightness-0 invert opacity-80"
+                className="w-10 h-10 object-contain rounded-full bg-black"
               />
               <div>
                 <span className="text-lg font-bold text-white">Shiv Shakti</span>
